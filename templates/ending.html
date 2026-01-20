@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Survey Completed | Alpha Research</title>
+
+    <style>
+        :root {
+            --primary: #243b97;
+            --bg: #f8fafc;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", Arial, sans-serif;
+            background: var(--bg);
+            color: #334155;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 70px auto;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .left {
+            flex: 1;
+        }
+
+        .right {
+            flex: 1.5;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px;
+            color: #64748b;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .status {
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #ffffffff;
+            background: #3246c5ff;
+        }
+
+        /* Button */
+        .copy-btn {
+            margin-top: 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #1e293b;
+            transform: scale(1.05);
+        }
+
+        footer {
+            margin-top: 80px;
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+        }
+
+        /* Responsive */
+        @media(max-width: 900px) {
+            .container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h2>ALPHA <span style="font-weight:300;">RESEARCH</span></h2>
+    <span>Survey Platform</span>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+    <!-- LEFT IMAGE -->
+    <div class="left">
+        <img
+            src="{{ url_for('static', filename='images/abcd.png') }}"
+            alt="Survey Completed"
+            style="width:100%; height:380px; object-fit:contain;"
+        >
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="right">
+        <h1>Your Survey is {{ status }} </h1>
+
+        <div class="card">
+            <h3 style="margin-top:0; color:#64748b;">Submission Details</h3>
+
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>IP</th>
+                    <th>Country</th>
+                    <th>Project ID</th>
+                    <th>User ID</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>{{ date }}</td>
+                    <td style="color:#2563eb; font-weight:600;">{{ ip }}</td>
+                    <td>{{ country }}</td>
+                    <td>{{ pid }}</td>
+                    <td>{{ uid }}</td>
+                    <td><span class="status">{{ status }}</span></td>
+                </tr>
+            </table>
+
+            <button class="copy-btn" onclick="copyData()">📋 Copy Submission Details</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Alpha Research Survey • Designed & Developed by You
+</footer>
+
+<script>
+function copyData() {
+    const text = `{{ date }}    {{ ip }}    {{ country }}   {{ pid }}   {{ uid }}   {{ status }}
+    `.trim();
+
+    navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.innerText = "✅ Copied!";
+        setTimeout(() => {
+            btn.innerText = "📋 Copy Submission Details";
+        }, 2000);
+    });
+}
+</script>
+</body>
+</html>
